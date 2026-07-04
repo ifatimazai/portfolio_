@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit, FileText } from "lucide-react";
 import { PROJECTS, SKILLS, SOCIAL_LINKS } from "@/lib/data";
 import { ResumeViewer } from "@/components/resume-viewer";
+import { ContactForm } from "@/components/contact-form";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -201,20 +202,34 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
-            className="max-w-2xl mx-auto text-center"
+            className="max-w-2xl mx-auto text-center mb-16"
           >
+            <motion.div variants={fadeInUp} className="flex items-center justify-center gap-3 mb-6 font-mono text-xs text-muted-foreground uppercase tracking-widest">
+              <span className="w-8 h-px bg-white/20" />
+              [04] Get In Touch
+            </motion.div>
             <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold mb-6">Ready to build something impactful?</motion.h2>
             <motion.p variants={fadeInUp} className="text-xl text-muted-foreground mb-10 font-light">
               I'm currently open to new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
             </motion.p>
             <motion.div variants={fadeInUp} className="flex justify-center gap-6">
-              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
+              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
                 <Linkedin size={20} /> Connect on LinkedIn
               </a>
-              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-secondary text-foreground font-medium rounded-lg hover:bg-white/10 border border-white/5 transition-colors inline-flex items-center gap-2">
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-secondary text-foreground font-medium hover:bg-white/10 border border-white/5 transition-colors inline-flex items-center gap-2">
                 <Github size={20} /> View GitHub
               </a>
             </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="max-w-2xl mx-auto p-8 md:p-12 bg-background border border-white/5"
+          >
+            <ContactForm />
           </motion.div>
         </div>
       </section>
