@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit, FileText } from "lucide-react";
 import { PROJECTS, SKILLS, SOCIAL_LINKS } from "@/lib/data";
+import { ResumeViewer } from "@/components/resume-viewer";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } }
 };
 
 const staggerContainer = {
@@ -19,6 +21,8 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   return (
     <div className="w-full">
       {/* Hero Section */}
@@ -46,10 +50,18 @@ export default function Home() {
             </motion.p>
             
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center gap-4">
-              <a href="#projects" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+              <a href="#projects" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
                 View My Work
                 <ArrowRight size={18} />
               </a>
+              <button
+                onClick={() => setResumeOpen(true)}
+                className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/15 text-foreground font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+                data-testid="button-hero-resume"
+              >
+                <FileText size={18} />
+                View Resume
+              </button>
               <div className="flex items-center gap-4 w-full sm:w-auto justify-center">
                 <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
                   <Github size={20} />
@@ -185,6 +197,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <ResumeViewer open={resumeOpen} onOpenChange={setResumeOpen} />
     </div>
   );
 }

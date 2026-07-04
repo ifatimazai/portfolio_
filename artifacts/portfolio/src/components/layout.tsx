@@ -1,10 +1,11 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, FileText } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/data";
+import { ResumeViewer } from "@/components/resume-viewer";
 
-function Navbar() {
+function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
   const [location] = useLocation();
 
   return (
@@ -23,9 +24,17 @@ function Navbar() {
           <a href="#projects" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary hidden sm:block">
             Work
           </a>
-          <a href="#contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+          <a href="#contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary hidden sm:block">
             Contact
           </a>
+          <button
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            data-testid="button-nav-resume"
+          >
+            <FileText size={16} />
+            Resume
+          </button>
         </nav>
       </div>
     </header>
@@ -70,13 +79,16 @@ function Footer() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
+  const [resumeOpen, setResumeOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
-      <Navbar />
+      <Navbar onOpenResume={() => setResumeOpen(true)} />
       <main className="pt-20">
         {children}
       </main>
       <Footer />
+      <ResumeViewer open={resumeOpen} onOpenChange={setResumeOpen} />
     </div>
   );
 }
