@@ -1,0 +1,582 @@
+Yes. Looking at your prompt, I can tell why Replit struggled and why the project became difficult to deploy.
+
+The prompt is trying to generate **an entire SaaS-grade portfolio, backend, APIs, animations, SEO, CMS, blog, certificates, contact system, AI effects, and every configuration in one shot**. That's simply too much for one generation. It results in:
+
+* Huge codebase
+* Broken dependencies
+* TypeScript errors
+* Monorepo complexity
+* Deployment failures on Vercel
+
+## What I would change
+
+Instead of asking the AI to "build everything," make it behave like a **senior software architect** and first design the project, then implement it in phases.
+
+The prompt should explicitly require:
+
+* A clean, production-ready architecture.
+* Separation of frontend and backend.
+* No unnecessary packages.
+* No monorepo unless absolutely required.
+* A deployable Next.js project from the first build.
+* Each feature implemented as an independent module.
+
+---
+
+# Improved Master Prompt
+
+---
+
+## ROLE
+
+You are an award-winning Product Designer, Senior Full Stack Engineer, AI Engineer, and Software Architect.
+
+Your goal is to design and build a **production-ready, enterprise-quality personal portfolio** that feels worthy of **Awwwards**, **Framer**, **Apple**, **Stripe**, **Linear**, **Vercel**, and **Figma**.
+
+The design should be inspired by premium design principles—not copied from any website. Every layout, interaction, animation, and visual element must be original.
+
+---
+
+# IMPORTANT ARCHITECTURE REQUIREMENTS
+
+Before generating any code:
+
+1. Design the complete software architecture.
+2. Plan every folder.
+3. Plan every component.
+4. Plan every animation.
+5. Plan every API.
+6. Plan every reusable UI component.
+7. Plan every backend service.
+8. Plan the routing.
+9. Plan the SEO.
+10. Plan accessibility.
+11. Plan performance optimizations.
+
+Do **NOT** generate code until the architecture is complete.
+
+---
+
+# PROJECT ARCHITECTURE
+
+Use a clean architecture.
+
+```text
+portfolio/
+│
+├── app/
+├── components/
+│     ├── ui/
+│     ├── layout/
+│     ├── animations/
+│     ├── sections/
+│     └── project/
+│
+├── hooks/
+├── lib/
+├── services/
+├── types/
+├── utils/
+├── constants/
+├── styles/
+├── public/
+│      ├── images/
+│      ├── icons/
+│      ├── fonts/
+│      ├── resume.pdf
+│      └── projects/
+│
+├── data/
+│      projects.ts
+│      skills.ts
+│      certificates.ts
+│      testimonials.ts
+│
+├── app/api/
+│
+├── middleware.ts
+│
+├── next.config.ts
+├── tailwind.config.ts
+├── tsconfig.json
+├── package.json
+└── README.md
+```
+
+No monorepo.
+
+No unnecessary workspaces.
+
+No duplicate packages.
+
+No duplicated components.
+
+Everything must compile with:
+
+```
+npm install
+npm run dev
+npm run build
+```
+
+without modification.
+
+---
+
+# TECHNOLOGY
+
+Frontend
+
+* Next.js 15
+* React 19
+* TypeScript
+* Tailwind CSS
+* Framer Motion
+* GSAP
+* Lenis
+* Shadcn UI
+
+Backend
+
+* Next.js API Routes
+* Node.js only where required
+
+Database
+
+* Supabase (preferred)
+* MongoDB optional
+
+Authentication
+
+* None (unless requested later)
+
+Package Manager
+
+* npm
+
+No pnpm.
+
+No Turborepo.
+
+No Nx.
+
+---
+
+# DESIGN LANGUAGE
+
+The design should feel like:
+
+* Apple
+* Linear
+* Framer
+* Stripe
+* Vercel
+* Raycast
+
+Design principles:
+
+* Editorial typography
+* Large whitespace
+* Premium spacing
+* 12-column responsive grid
+* Glassmorphism (used sparingly)
+* Soft shadows
+* Noise texture
+* Elegant gradients
+* Micro-interactions
+* Smooth scrolling
+* Premium motion design
+
+---
+
+# TYPOGRAPHY
+
+Display
+
+Switzer
+
+Body
+
+Switzer
+
+Serif Accent
+
+Instrument Serif
+
+Mono
+
+JetBrains Mono
+
+Typography should scale smoothly using `clamp()`.
+
+---
+
+# COLOR SYSTEM
+
+Dark mode only.
+
+Background
+
+```
+#080706
+```
+
+Cards
+
+```
+#13110e
+```
+
+Primary Accent
+
+```
+#c1e64d
+```
+
+Secondary Accent
+
+```
+#00aeef
+```
+
+Text
+
+```
+#faf8f5
+```
+
+Muted
+
+```
+#a6a49f
+```
+
+Borders
+
+```
+rgba(255,255,255,.12)
+```
+
+---
+
+# LANDING PAGE
+
+Hero
+
+Large editorial heading
+
+Animated background
+
+Noise texture
+
+Floating particles
+
+Magnetic CTA buttons
+
+Animated cursor
+
+Mouse follower
+
+GSAP entrance animation
+
+Lenis smooth scroll
+
+Floating navigation
+
+Scroll progress indicator
+
+Social links
+
+Resume button
+
+Project CTA
+
+---
+
+# PROJECTS SECTION (Very Important)
+
+Each project card must include:
+
+* Hero image
+* Technology stack
+* Category
+* Status (Completed / In Progress)
+* Short description
+* GitHub button
+* Live Demo button
+* Read Case Study button
+
+Hover animation
+
+3D tilt
+
+Image zoom
+
+Gradient border
+
+Mouse parallax
+
+---
+
+# PROJECT DETAILS PAGE
+
+This is one of the most important features.
+
+When the user clicks any project card, open a dedicated page:
+
+```
+/projects/project-slug
+```
+
+The project page should include:
+
+### Hero
+
+Large cover image
+
+Project title
+
+Role
+
+Duration
+
+Year
+
+Team
+
+Technologies
+
+Live Demo
+
+GitHub
+
+Figma
+
+Case Study PDF
+
+---
+
+### Overview
+
+Problem Statement
+
+Goals
+
+Target Users
+
+Research
+
+Planning
+
+Wireframes
+
+---
+
+### Design Process
+
+Design Thinking
+
+User Flow
+
+Low Fidelity
+
+High Fidelity
+
+Design Decisions
+
+---
+
+### Development
+
+Architecture
+
+Frontend
+
+Backend
+
+Database
+
+Authentication
+
+API
+
+Libraries Used
+
+Folder Structure
+
+---
+
+### Features
+
+Animated feature cards
+
+Interactive demos
+
+GIF previews
+
+Video preview
+
+Screenshots gallery
+
+Expandable image viewer
+
+---
+
+### Technical Challenges
+
+Explain:
+
+Problem
+
+Solution
+
+Tradeoffs
+
+Optimization
+
+Performance
+
+Accessibility
+
+SEO
+
+---
+
+### Results
+
+Metrics
+
+Lessons Learned
+
+Future Improvements
+
+---
+
+### Gallery
+
+Image carousel
+
+Fullscreen preview
+
+Lightbox
+
+Keyboard navigation
+
+---
+
+### Related Projects
+
+Automatically recommend other projects.
+
+---
+
+### Navigation
+
+Previous Project
+
+Next Project
+
+Back to Projects
+
+---
+
+# CONTACT
+
+Working contact form
+
+Validation
+
+Toast notifications
+
+Email integration
+
+Success animation
+
+Google Map
+
+Social links
+
+---
+
+# PERFORMANCE
+
+Lighthouse:
+
+Performance 100
+
+Accessibility 100
+
+Best Practices 100
+
+SEO 100
+
+---
+
+# SEO
+
+Generate:
+
+robots.txt
+
+sitemap.xml
+
+manifest.json
+
+OpenGraph
+
+Twitter Cards
+
+Structured Data
+
+Canonical URLs
+
+---
+
+# RESPONSIVENESS
+
+Desktop
+
+Laptop
+
+Tablet
+
+Mobile
+
+Ultra-wide
+
+---
+
+# CODE QUALITY
+
+Every component must be reusable.
+
+No duplicated logic.
+
+No duplicated CSS.
+
+Strict TypeScript.
+
+ESLint clean.
+
+Production ready.
+
+---
+
+# OUTPUT STRATEGY
+
+Instead of generating the whole project in one response:
+
+1. Generate the architecture.
+2. Generate the folder structure.
+3. Generate the UI system.
+4. Generate reusable components.
+5. Generate the backend.
+6. Generate the pages.
+7. Generate animations.
+8. Generate APIs.
+9. Generate SEO.
+10. Perform a final code review to ensure the project builds successfully with `npm run build` and can be deployed directly to Vercel without additional fixes.
+
+---
+
+This approach is much more likely to produce a clean, maintainable project that builds successfully. It also explicitly includes the interactive project-detail pages you described—where clicking a project opens a dedicated page with the full story, screenshots, technologies, architecture, development process, challenges, and results, similar to the premium case-study experience shown in your reference.
