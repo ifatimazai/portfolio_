@@ -9,11 +9,17 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } }
 };
 
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
+};
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = PROJECTS.find(p => p.slug === slug);
   const currentIndex = PROJECTS.findIndex(p => p.slug === slug);
   const nextProject = PROJECTS[(currentIndex + 1) % PROJECTS.length];
+  const relatedProjects = PROJECTS.filter(p => p.slug !== slug).slice(0, 3);
 
   // Scroll to top on mount
   useEffect(() => {
@@ -146,10 +152,49 @@ export default function ProjectDetail() {
         </div>
       </div>
 
+      {/* Related Projects */}
+      {relatedProjects.length > 0 && (
+        <div className="container mx-auto px-6 mt-24">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+          >
+            <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-12 font-mono text-xs text-muted-foreground uppercase tracking-widest">
+              <span className="w-8 h-px bg-white/20" />
+              [03] More Work
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {relatedProjects.map((p, i) => (
+                <motion.div key={p.slug} variants={fadeInUp}>
+                  <Link href={`/projects/${p.slug}`} className="group block">
+                    <div className="aspect-[4/3] bg-secondary border border-white/5 overflow-hidden relative mb-4">
+                      <span className="absolute top-3 left-3 z-10 font-mono text-xs text-primary tracking-widest bg-background/70 px-2 py-1">
+                        [0{i + 1}]
+                      </span>
+                      <img
+                        src={p.image}
+                        alt={p.title}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </div>
+                    <h3 className="text-lg font-bold mb-1 group-hover:text-primary transition-colors">{p.title}</h3>
+                    <p className="text-sm text-muted-foreground">{p.shortDescription}</p>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      )}
+
       {/* Next Project Footer */}
-      <div className="container mx-auto px-6 mt-12">
+      <div className="container mx-auto px-6 mt-24">
         <Link href={`/projects/${nextProject.slug}`}>
-          <div className="p-12 rounded-3xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors group cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div className="p-12 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors group cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div>
               <p className="font-mono text-sm uppercase tracking-widest opacity-80 mb-2">Next Project</p>
               <h2 className="text-3xl md:text-5xl font-bold">{nextProject.title}</h2>
