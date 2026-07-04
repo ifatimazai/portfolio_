@@ -31,7 +31,7 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center pt-10 overflow-hidden">
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(0,255,255,0.05),transparent_50%)]" />
         <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-12 lg:gap-10 items-center">
             <motion.div
               initial="hidden"
               animate="visible"
@@ -84,17 +84,17 @@ export default function Home() {
               initial={{ opacity: 0, y: 30, clipPath: "inset(10% 10% 10% 10%)" }}
               animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="relative mx-auto w-full max-w-sm lg:max-w-none"
+              className="relative mx-auto w-full max-w-[280px] lg:max-w-[320px]"
             >
-              <div className="absolute -top-6 -left-6 w-24 h-24 border-t border-l border-primary/40 z-20" />
-              <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b border-r border-primary/40 z-20" />
+              <div className="absolute -top-4 -left-4 w-16 h-16 border-t border-l border-primary/40 z-20" />
+              <div className="absolute -bottom-4 -right-4 w-16 h-16 border-b border-r border-primary/40 z-20" />
               <div className="absolute -inset-4 rounded-full bg-primary/10 blur-3xl -z-10" />
 
-              <div className="relative aspect-[4/5] overflow-hidden bg-secondary border border-white/10">
+              <div className="relative aspect-[3/4] max-h-[420px] overflow-hidden bg-secondary border border-white/10 mx-auto">
                 <img
                   src={profilePhoto}
                   alt="Fatima Yousaf"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   data-testid="img-hero-profile"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
