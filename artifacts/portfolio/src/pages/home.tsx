@@ -5,6 +5,7 @@ import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit, FileT
 import { PROJECTS, SKILLS, SOCIAL_LINKS } from "@/lib/data";
 import { ResumeViewer } from "@/components/resume-viewer";
 import { ContactForm } from "@/components/contact-form";
+import profilePhoto from "@/assets/profile-photo.png";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -30,54 +31,83 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex items-center pt-10 overflow-hidden">
         <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(0,255,255,0.05),transparent_50%)]" />
         <div className="container mx-auto px-6 relative z-10">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-            className="max-w-4xl"
-          >
-            <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-8 font-mono text-xs text-muted-foreground uppercase tracking-widest">
-              <span className="w-8 h-px bg-white/20" />
-              [01] Full Stack &amp; AI Engineer
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={staggerContainer}
+            >
+              <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-8 font-mono text-xs text-muted-foreground uppercase tracking-widest">
+                <span className="w-8 h-px bg-white/20" />
+                [01] Full Stack &amp; AI Engineer
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 bg-secondary border border-white/5 mb-8">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Available for new opportunities</span>
+              </motion.div>
+
+              <motion.h1 variants={fadeInUp} className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-[1.1] mb-6">
+                Engineering <span className="font-serif-accent italic font-normal text-primary">intelligent</span><br />
+                systems.
+              </motion.h1>
+
+              <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed font-light">
+                I am Fatima Yousaf — a software engineer specializing in full-stack architecture, applied AI, and high-performance mobile experiences. I build serious software that scales.
+              </motion.p>
+
+              <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center gap-4">
+                <a href="#projects" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+                  View My Work
+                  <ArrowRight size={18} />
+                </a>
+                <button
+                  onClick={() => setResumeOpen(true)}
+                  className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/15 text-foreground font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
+                  data-testid="button-hero-resume"
+                >
+                  <FileText size={18} />
+                  View Resume
+                </button>
+                <div className="flex items-center gap-4 w-full sm:w-auto justify-center">
+                  <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
+                    <Github size={20} />
+                  </a>
+                  <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
+                    <Linkedin size={20} />
+                  </a>
+                </div>
+              </motion.div>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 bg-secondary border border-white/5 mb-8">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Available for new opportunities</span>
-            </motion.div>
-            
-            <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.1] mb-6">
-              Engineering <span className="font-serif-accent italic font-normal text-primary">intelligent</span><br />
-              systems.
-            </motion.h1>
-            
-            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed font-light">
-              I am Fatima Yousaf — a software engineer specializing in full-stack architecture, applied AI, and high-performance mobile experiences. I build serious software that scales.
-            </motion.p>
-            
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center gap-4">
-              <a href="#projects" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
-                View My Work
-                <ArrowRight size={18} />
-              </a>
-              <button
-                onClick={() => setResumeOpen(true)}
-                className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/15 text-foreground font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2"
-                data-testid="button-hero-resume"
-              >
-                <FileText size={18} />
-                View Resume
-              </button>
-              <div className="flex items-center gap-4 w-full sm:w-auto justify-center">
-                <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
-                  <Github size={20} />
-                </a>
-                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
-                  <Linkedin size={20} />
-                </a>
+            <motion.div
+              initial={{ opacity: 0, y: 30, clipPath: "inset(10% 10% 10% 10%)" }}
+              animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+              className="relative mx-auto w-full max-w-sm lg:max-w-none"
+            >
+              <div className="absolute -top-6 -left-6 w-24 h-24 border-t border-l border-primary/40 z-20" />
+              <div className="absolute -bottom-6 -right-6 w-24 h-24 border-b border-r border-primary/40 z-20" />
+              <div className="absolute -inset-4 rounded-full bg-primary/10 blur-3xl -z-10" />
+
+              <div className="relative aspect-[4/5] overflow-hidden bg-secondary border border-white/10">
+                <img
+                  src={profilePhoto}
+                  alt="Fatima Yousaf"
+                  className="w-full h-full object-cover"
+                  data-testid="img-hero-profile"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 font-mono text-xs text-primary tracking-widest bg-background/70 px-2 py-1">
+                  [ PROFILE ]
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
+                  <span>Fatima Yousaf</span>
+                  <span className="text-primary">● Available</span>
+                </div>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
