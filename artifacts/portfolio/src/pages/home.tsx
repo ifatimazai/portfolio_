@@ -1,0 +1,190 @@
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit } from "lucide-react";
+import { PROJECTS, SKILLS, SOCIAL_LINKS } from "@/lib/data";
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+export default function Home() {
+  return (
+    <div className="w-full">
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center pt-10 overflow-hidden">
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(0,255,255,0.05),transparent_50%)]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+            className="max-w-4xl"
+          >
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-white/5 mb-8">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Available for new opportunities</span>
+            </motion.div>
+            
+            <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.1] mb-6">
+              Engineering <br />
+              <span className="text-gradient">intelligent</span> systems.
+            </motion.h1>
+            
+            <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed font-light">
+              I am Fatima Yousaf — a software engineer specializing in full-stack architecture, applied AI, and high-performance mobile experiences. I build serious software that scales.
+            </motion.p>
+            
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center gap-4">
+              <a href="#projects" className="w-full sm:w-auto px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
+                View My Work
+                <ArrowRight size={18} />
+              </a>
+              <div className="flex items-center gap-4 w-full sm:w-auto justify-center">
+                <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
+                  <Github size={20} />
+                </a>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="p-4 rounded-lg bg-secondary text-foreground hover:bg-white/10 transition-colors flex items-center justify-center">
+                  <Linkedin size={20} />
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Domain Expertise */}
+      <section id="about" className="py-24 bg-card border-y border-white/5">
+        <div className="container mx-auto px-6">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+          >
+            <motion.h2 variants={fadeInUp} className="text-sm font-mono text-primary uppercase tracking-widest mb-12">Domain Expertise</motion.h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { title: "Full Stack Architecture", icon: <Terminal size={24} />, desc: "Designing robust, scalable backend systems paired with highly responsive frontend interfaces.", skills: SKILLS.frontend.concat(SKILLS.backend.slice(0,2)) },
+                { title: "Applied AI Engineering", icon: <BrainCircuit size={24} />, desc: "Integrating LLMs and custom ML models into production applications to solve complex problems.", skills: SKILLS.ai },
+                { title: "Mobile Development", icon: <Smartphone size={24} />, desc: "Crafting fluid, native-feeling cross-platform mobile experiences that don't compromise on performance.", skills: SKILLS.mobile }
+              ].map((domain, i) => (
+                <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-secondary border border-white/5 hover:border-primary/30 transition-colors group">
+                  <div className="w-12 h-12 rounded-xl bg-background flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform duration-300">
+                    {domain.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{domain.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">{domain.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {domain.skills.slice(0, 4).map(skill => (
+                      <span key={skill} className="px-2 py-1 bg-background text-xs font-mono text-muted-foreground rounded-md border border-white/5">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Work */}
+      <section id="projects" className="py-32">
+        <div className="container mx-auto px-6">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+          >
+            <motion.h2 variants={fadeInUp} className="text-sm font-mono text-primary uppercase tracking-widest mb-16">Selected Work</motion.h2>
+            
+            <div className="flex flex-col gap-24">
+              {PROJECTS.map((project, index) => (
+                <motion.div key={project.slug} variants={fadeInUp} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 items-center`}>
+                  <div className="w-full md:w-1/2 aspect-[4/3] rounded-2xl bg-secondary border border-white/5 overflow-hidden relative group cursor-pointer">
+                    <Link href={`/projects/${project.slug}`}>
+                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/20 font-mono text-9xl font-bold group-hover:scale-105 transition-transform duration-700 ease-out">
+                        0{index + 1}
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    </Link>
+                  </div>
+                  
+                  <div className="w-full md:w-1/2 flex flex-col justify-center">
+                    <div className="flex items-center gap-4 mb-4">
+                      <span className="text-sm font-mono text-muted-foreground">{project.year}</span>
+                      <span className="w-8 h-px bg-white/10" />
+                      <span className="text-sm font-mono text-primary">{project.role}</span>
+                    </div>
+                    
+                    <h3 className="text-3xl md:text-4xl font-bold mb-4">
+                      <Link href={`/projects/${project.slug}`} className="hover:text-primary transition-colors">
+                        {project.title}
+                      </Link>
+                    </h3>
+                    
+                    <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
+                      {project.shortDescription}
+                    </p>
+                    
+                    <div className="flex flex-wrap gap-2 mb-8">
+                      {project.stack.map(tech => (
+                        <span key={tech} className="px-3 py-1 bg-secondary text-sm font-medium rounded-full border border-white/5">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-2 text-primary font-medium hover:gap-4 transition-all w-fit">
+                      Read Case Study <ArrowRight size={18} />
+                    </Link>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-32 bg-card border-t border-white/5 relative overflow-hidden">
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_bottom_left,rgba(0,255,255,0.03),transparent_50%)]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="max-w-2xl mx-auto text-center"
+          >
+            <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl font-bold mb-6">Ready to build something impactful?</motion.h2>
+            <motion.p variants={fadeInUp} className="text-xl text-muted-foreground mb-10 font-light">
+              I'm currently open to new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </motion.p>
+            <motion.div variants={fadeInUp} className="flex justify-center gap-6">
+              <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary/90 transition-colors inline-flex items-center gap-2">
+                <Linkedin size={20} /> Connect on LinkedIn
+              </a>
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-secondary text-foreground font-medium rounded-lg hover:bg-white/10 border border-white/5 transition-colors inline-flex items-center gap-2">
+                <Github size={20} /> View GitHub
+              </a>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}
