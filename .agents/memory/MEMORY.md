@@ -1,0 +1,1 @@
+- [Portfolio theme toggle](portfolio-theme-toggle.md) — light/dark split lives in index.css `:root`/`.dark` blocks; edit both when changing brand colors.

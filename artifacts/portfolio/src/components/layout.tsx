@@ -1,9 +1,31 @@
 import { ReactNode, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { Github, Linkedin, FileText } from "lucide-react";
+import { Github, Linkedin, FileText, Sun, Moon } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/data";
 import { ResumeViewer } from "@/components/resume-viewer";
+import { useTheme } from "@/components/theme-provider";
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label="Toggle theme"
+      data-testid="button-theme-toggle"
+      className="relative w-10 h-10 flex items-center justify-center border border-white/10 text-foreground hover:bg-white/5 transition-colors"
+    >
+      <motion.div
+        key={theme}
+        initial={{ rotate: -90, opacity: 0 }}
+        animate={{ rotate: 0, opacity: 1 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+      >
+        {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+      </motion.div>
+    </button>
+  );
+}
 
 function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
   const [location] = useLocation();
@@ -14,7 +36,7 @@ function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
         <Link href="/" className="text-xl font-bold tracking-tight">
           Fatima<span className="text-primary">Yousaf</span>
         </Link>
-        <nav className="flex items-center gap-8">
+        <nav className="flex items-center gap-6">
           <Link href="/" className={`text-sm font-medium transition-colors hover:text-primary ${location === '/' ? 'text-primary' : 'text-muted-foreground'}`}>
             Home
           </Link>
@@ -27,6 +49,7 @@ function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
           <a href="#contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary hidden sm:block">
             Contact
           </a>
+          <ThemeToggle />
           <button
             onClick={onOpenResume}
             className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"

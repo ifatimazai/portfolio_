@@ -46,7 +46,39 @@
   --radius-xl: 0px;
 }
 
-:root, .dark {
+:root {
+  --background: 40 30% 96%;
+  --foreground: 30 12% 7%;
+
+  --card: 40 25% 92%;
+  --card-foreground: 30 12% 7%;
+  --card-border: 30 10% 15%;
+
+  --popover: 40 25% 94%;
+  --popover-foreground: 30 12% 7%;
+  --popover-border: 30 10% 15%;
+
+  --primary: 82 58% 38%;
+  --primary-foreground: 40 30% 97%;
+
+  --secondary: 40 18% 88%;
+  --secondary-foreground: 30 12% 7%;
+
+  --muted: 40 18% 88%;
+  --muted-foreground: 30 8% 38%;
+
+  --accent: 30 12% 15%;
+  --accent-foreground: 40 30% 97%;
+
+  --destructive: 3 75% 45%;
+  --destructive-foreground: 40 30% 97%;
+
+  --border: 30 10% 15%;
+  --input: 30 10% 15%;
+  --ring: 82 58% 38%;
+}
+
+.dark {
   --background: 30 8% 3%;
   --foreground: 42 33% 97%;
 

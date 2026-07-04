@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "6BqOjXpd0kv9Ga_8_vDrE"
+uri = "file://artifacts/portfolio/public/images/project-resume-analyzer.png"
+type = "image"
+title = "resume-analyzer-project"
+
+[[generated]]
+id = "qLW0F2CDiC1s33cg_XUqX"
+uri = "file://artifacts/portfolio/public/images/project-collaboration.png"
+type = "image"
+title = "collaboration-project"
+
+[[generated]]
+id = "WcSD9VMJrPiH7iPhragzU"
+uri = "file://artifacts/portfolio/public/images/project-expense-tracker.png"
+type = "image"
+title = "expense-tracker-project"
+
+[[generated]]
+id = "lnnDDVFu0zPi2rnKBSUBC"
+uri = "file://artifacts/portfolio/public/images/project-recipe-recommender.png"
+type = "image"
+title = "recipe-recommender-project"

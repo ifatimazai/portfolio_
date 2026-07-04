@@ -35,14 +35,19 @@ export default function Home() {
             variants={staggerContainer}
             className="max-w-4xl"
           >
-            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary border border-white/5 mb-8">
+            <motion.div variants={fadeInUp} className="flex items-center gap-3 mb-8 font-mono text-xs text-muted-foreground uppercase tracking-widest">
+              <span className="w-8 h-px bg-white/20" />
+              [01] Full Stack &amp; AI Engineer
+            </motion.div>
+
+            <motion.div variants={fadeInUp} className="inline-flex items-center gap-2 px-3 py-1 bg-secondary border border-white/5 mb-8">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
               <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Available for new opportunities</span>
             </motion.div>
             
             <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[1.1] mb-6">
-              Engineering <br />
-              <span className="text-gradient">intelligent</span> systems.
+              Engineering <span className="font-serif-accent italic font-normal text-primary">intelligent</span><br />
+              systems.
             </motion.h1>
             
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed font-light">
@@ -126,14 +131,30 @@ export default function Home() {
             <div className="flex flex-col gap-24">
               {PROJECTS.map((project, index) => (
                 <motion.div key={project.slug} variants={fadeInUp} className={`flex flex-col ${index % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 items-center`}>
-                  <div className="w-full md:w-1/2 aspect-[4/3] rounded-2xl bg-secondary border border-white/5 overflow-hidden relative group cursor-pointer">
-                    <Link href={`/projects/${project.slug}`}>
-                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground/20 font-mono text-9xl font-bold group-hover:scale-105 transition-transform duration-700 ease-out">
-                        0{index + 1}
-                      </div>
+                  <Link href={`/projects/${project.slug}`} className="w-full md:w-1/2 block">
+                    <motion.div
+                      initial={{ clipPath: "inset(8% 8% 8% 8%)", opacity: 0 }}
+                      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                      className="aspect-[4/3] bg-secondary border border-white/5 overflow-hidden relative group cursor-pointer"
+                    >
+                      <span className="absolute top-4 left-4 z-10 font-mono text-xs text-primary tracking-widest bg-background/70 px-2 py-1">
+                        [0{index + 1}]
+                      </span>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                      />
                       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </Link>
-                  </div>
+                      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-medium inline-flex items-center gap-2 translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
+                          View Case Study <ArrowRight size={16} />
+                        </span>
+                      </div>
+                    </motion.div>
+                  </Link>
                   
                   <div className="w-full md:w-1/2 flex flex-col justify-center">
                     <div className="flex items-center gap-4 mb-4">

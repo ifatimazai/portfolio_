@@ -75,6 +75,22 @@ export default function ProjectDetail() {
         </div>
       </header>
 
+      {/* Hero Visual */}
+      <div className="container mx-auto px-6 -mt-1">
+        <motion.div
+          initial={{ clipPath: "inset(6% 6% 6% 6%)", opacity: 0, scale: 1.03 }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          className="w-full aspect-[16/9] bg-secondary border border-white/5 overflow-hidden -mt-16 relative"
+        >
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+      </div>
+
       {/* Project Content */}
       <div className="container mx-auto px-6 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
@@ -93,10 +109,9 @@ export default function ProjectDetail() {
                 {project.description}
               </p>
 
-              {/* Placeholder for project image/visual */}
-              <div className="w-full aspect-[16/9] rounded-2xl bg-secondary border border-white/5 my-16 flex items-center justify-center relative overflow-hidden">
-                 <div className="absolute inset-0 bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.05)_50%,transparent_75%)] bg-[length:250%_250%,100%_100%] animate-bg-pan" />
-                 <span className="text-muted-foreground/30 font-mono tracking-widest">SYSTEM_ARCHITECTURE_VISUAL</span>
+              <div className="flex items-center gap-3 my-16 font-mono text-xs text-muted-foreground uppercase tracking-widest">
+                <span className="w-8 h-px bg-white/20" />
+                [02] Key Features
               </div>
 
               <h2 className="text-3xl font-bold mb-6">Key Features</h2>
