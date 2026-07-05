@@ -1,0 +1,265 @@
+Here is a professional prompt you can give to an AI developer (Cursor, Claude Code, GitHub Copilot, Windsurf, Bolt, Lovable, etc.):
+
+---
+
+# Prompt
+
+You are a senior Full-Stack Engineer, UI/UX Designer, and Next.js expert. Your task is to review the entire portfolio website, fix all existing issues, improve the design where necessary, and prepare it for production deployment on Vercel.
+
+## Hero Section
+
+The attached reference image shows the intended design. The current implementation does not match it.
+
+### Profile Image
+
+The profile image is currently cropped and only part of the face is visible.
+
+This is incorrect.
+
+You must redesign the image container so that:
+
+* The **entire image is visible**.
+* No part of the image is cut off.
+* The image maintains its original aspect ratio.
+* Do not stretch or distort the image.
+* Remove any unnecessary `overflow: hidden`.
+* Replace any `object-cover` implementation with the correct solution (`object-contain` or a better responsive implementation).
+* The profile card should automatically adapt to different image sizes.
+* The image should remain fully visible on Desktop, Laptop, Tablet, and Mobile.
+
+The profile card should match the premium appearance shown in the reference image while displaying the complete portrait.
+
+---
+
+## Layout Improvements
+
+Review the entire hero section.
+
+Fix:
+
+* Alignment
+* Margins
+* Padding
+* Grid spacing
+* Flex layouts
+* Vertical alignment
+* Horizontal alignment
+* Component sizing
+* Responsive spacing
+
+Both the left content and the right profile card must have balanced spacing and a professional layout.
+
+There must be:
+
+* No overlapping
+* No extra white space
+* No broken alignment
+* No content shifting
+
+---
+
+## Responsive Design
+
+Make the entire website fully responsive.
+
+Test and optimize for:
+
+* 320px
+* 375px
+* 425px
+* 768px
+* 1024px
+* 1280px
+* 1440px
+* 1920px
+
+Ensure that:
+
+* Images scale properly.
+* Text never overflows.
+* Buttons remain aligned.
+* Cards resize correctly.
+* Navigation works perfectly.
+* No horizontal scrolling occurs.
+
+---
+
+## UI Polish
+
+Improve the overall interface while keeping the existing design language.
+
+Review:
+
+* Typography
+* Button spacing
+* Icons
+* Shadows
+* Borders
+* Card sizing
+* Hover animations
+* Transition timing
+* Responsive padding
+* Section spacing
+
+The final UI should feel modern, premium, and polished.
+
+---
+
+## Code Quality
+
+Review the entire project and remove every issue.
+
+Fix:
+
+* TypeScript errors
+* ESLint errors
+* React warnings
+* Next.js warnings
+* Hydration issues
+* Console errors
+* Build warnings
+* Unused imports
+* Unused variables
+* Duplicate code
+* Dead code
+* Incorrect component structure
+
+The project should compile with **zero warnings and zero errors**.
+
+---
+
+## Performance Optimization
+
+Optimize the project for production.
+
+Improve:
+
+* Image optimization
+* Font loading
+* Lazy loading
+* Bundle size
+* Code splitting
+* Caching
+* CSS optimization
+* Accessibility
+* SEO metadata
+
+Target excellent Lighthouse scores for:
+
+* Performance
+* Accessibility
+* Best Practices
+* SEO
+
+---
+
+## Project Structure
+
+Review the project architecture.
+
+Ensure folders are clean and organized, including:
+
+* app/
+* components/
+* public/
+* styles/
+* hooks/
+* lib/
+* utils/
+
+Remove unused files, duplicate components, and unnecessary assets.
+
+---
+
+## Vercel Deployment
+
+Prepare the project for deployment on Vercel.
+
+Verify that the following commands run successfully without any errors:
+
+```bash
+npm install
+npm run lint
+npm run build
+npm run start
+```
+
+Fix any deployment issues related to:
+
+* Environment variables
+* Static assets
+* Image configuration
+* Routing
+* Build configuration
+* Dependencies
+* Package versions
+
+The application must deploy successfully on Vercel without additional manual configuration.
+
+---
+
+## VS Code Setup
+
+Create or update the `README.md` with clear setup instructions.
+
+Include:
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run the development server
+
+```bash
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:3000
+```
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Start production server
+
+```bash
+npm run start
+```
+
+### Run ESLint
+
+```bash
+npm run lint
+```
+
+Also document any required environment variables and explain how to configure them.
+
+---
+
+## Final Quality Assurance
+
+Before considering the project complete, verify that:
+
+* The full profile image is displayed without cropping.
+* The hero section matches the provided reference design.
+* The layout is perfectly aligned.
+* The website is fully responsive.
+* There are no console errors.
+* There are no TypeScript errors.
+* There are no ESLint warnings.
+* There are no build errors.
+* Every page functions correctly.
+* Performance is optimized.
+* SEO metadata is configured.
+* Accessibility standards are met.
+* The project is clean, maintainable, production-ready, and successfully deployable on Vercel.
+
+Do not stop after fixing only the image issue. Perform a complete audit of the project, resolve every problem you find, and deliver a polished, production-quality portfolio website.

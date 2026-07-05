@@ -90,14 +90,14 @@ export default function Home() {
               <div className="absolute -bottom-4 -right-4 w-16 h-16 border-b border-r border-primary/40 z-20" />
               <div className="absolute -inset-4 rounded-full bg-primary/10 blur-3xl -z-10" />
 
-              <div className="relative aspect-[3/4] max-h-[420px] overflow-hidden bg-secondary border border-white/10 mx-auto">
+              <div className="relative w-full overflow-hidden bg-secondary border border-white/10 mx-auto">
                 <img
                   src={profilePhoto}
                   alt="Fatima Yousaf"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto object-contain"
                   data-testid="img-hero-profile"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none" />
                 <span className="absolute top-4 left-4 font-mono text-xs text-primary tracking-widest bg-background/70 px-2 py-1">
                   [ PROFILE ]
                 </span>
