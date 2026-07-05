@@ -48,3 +48,51 @@ id = "gv9xY6waORhIrzGfLON05"
 uri = "file://attached_assets/generated_images/analytics_dashboard.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "wGMBkxWVkWIZ27E6G_Wgs"
+uri = "file://attached_assets/generated_images/ai_education_platform_v2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "UZsYpUXdnaxInBrqJ9zKF"
+uri = "file://attached_assets/generated_images/flutter_car_showroom_v2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "frnnQIvDFaVxpAtMtqQZI"
+uri = "file://attached_assets/generated_images/ai_code_assistant_v2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "b8QKcdJu7uWR7346NLmpW"
+uri = "file://attached_assets/generated_images/analytics_dashboard_v2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "5KrfmSBEv7NfcCH0WdN-x"
+uri = "file://attached_assets/generated_images/ai_education_platform_v3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "6dL2yycsVuZhxp41kWybE"
+uri = "file://attached_assets/generated_images/flutter_car_showroom_v3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "ZhSHFCnNdwR0JrumiaAas"
+uri = "file://attached_assets/generated_images/ai_code_assistant_v3.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "25YFGoB7NSP9520YnbqdL"
+uri = "file://attached_assets/generated_images/analytics_dashboard_v3.png"
+type = "image"
+title = "generated_image"
