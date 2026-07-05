@@ -52,6 +52,10 @@ export default function ProjectDetail() {
               hidden: { opacity: 0 },
               visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
             }}>
+              <motion.p variants={fadeInUp} className="font-mono text-sm text-primary uppercase tracking-widest mb-6">
+                / {project.category}
+              </motion.p>
+
               <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
                 {project.title}
               </motion.h1>
@@ -62,17 +66,17 @@ export default function ProjectDetail() {
               
               <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-8 md:gap-16 border-t border-white/5 pt-8">
                 <div>
-                  <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-2">Role</h4>
-                  <p className="font-medium">{project.role}</p>
+                  <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-2">Category</h4>
+                  <p className="font-medium">{project.category}</p>
                 </div>
                 <div>
                   <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-2">Year</h4>
                   <p className="font-medium">{project.year}</p>
                 </div>
                 <div>
-                  <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-2">Links</h4>
+                  <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-2">Live Link</h4>
                   <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline inline-flex items-center gap-1">
-                    Repository <ArrowUpRight size={14} />
+                    View Code <ArrowUpRight size={14} />
                   </a>
                 </div>
               </motion.div>
