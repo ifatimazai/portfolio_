@@ -5,7 +5,7 @@ import { ArrowRight, Github, Linkedin, Terminal, Smartphone, BrainCircuit, FileT
 import { PROJECTS, SKILLS, SOCIAL_LINKS } from "@/lib/data";
 import { ResumeViewer } from "@/components/resume-viewer";
 import { ContactForm } from "@/components/contact-form";
-import profilePhoto from "@/assets/profile-photo.png";
+import profilePhoto from "@assets/ChatGPT_Image_Jul_5,_2026,_12_30_19_PM_1783236639296.png";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
